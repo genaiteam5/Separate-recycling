@@ -1,0 +1,149 @@
+:root {
+  --color-bg: #f4f7f5;
+  --color-card: #ffffff;
+  --color-primary: #2e9e6d;
+  --color-primary-dark: #227a54;
+  --color-text: #1f2a24;
+  --color-muted: #6b7a72;
+  --color-border: #e1e8e3;
+  --radius: 14px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  padding: 24px;
+}
+
+.app {
+  width: 100%;
+  max-width: 480px;
+  background: var(--color-card);
+  border-radius: var(--radius);
+  padding: 32px 28px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.06);
+}
+
+.app__header {
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.app__header h1 {
+  margin: 0 0 8px;
+  font-size: 1.5rem;
+}
+
+.app__subtitle {
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 0.9rem;
+}
+
+.days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.day-btn {
+  padding: 12px 0;
+  border: 1px solid var(--color-border);
+  background: var(--color-bg);
+  border-radius: 10px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--color-text);
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, transform 0.1s ease;
+}
+
+.day-btn:hover {
+  background: #e7f3ec;
+}
+
+.day-btn:active {
+  transform: scale(0.96);
+}
+
+.day-btn.is-selected {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: #fff;
+}
+
+.day-btn.is-today::after {
+  content: "";
+  display: block;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: currentColor;
+  margin: 4px auto 0;
+}
+
+.result {
+  min-height: 140px;
+  border-radius: var(--radius);
+  background: var(--color-bg);
+  border: 1px dashed var(--color-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  text-align: center;
+}
+
+.result__placeholder {
+  color: var(--color-muted);
+  margin: 0;
+}
+
+.result__card {
+  width: 100%;
+}
+
+.result__day {
+  font-size: 0.9rem;
+  color: var(--color-muted);
+  margin: 0 0 8px;
+}
+
+.result__icon {
+  font-size: 2.25rem;
+  margin-bottom: 8px;
+}
+
+.result__items {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--color-primary-dark);
+  margin: 0 0 6px;
+}
+
+.result__note {
+  font-size: 0.85rem;
+  color: var(--color-muted);
+  margin: 0;
+}
+
+@media (max-width: 380px) {
+  .days {
+    gap: 6px;
+  }
+  .day-btn {
+    padding: 10px 0;
+    font-size: 0.85rem;
+  }
+}
